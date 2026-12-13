@@ -7,6 +7,7 @@ export default {
     '/Skyost/Beerstory/master/docs/privacy_policy.md',
     '/Skyost/Bacomathiques/master/politique-de-confidentialite.md',
     '/Skyost/Bacomathiques/app/politique-de-confidentialite.md',
+    '/Skyost/ThinkDumb/main/PRIVACY.md',
     '/Skyost/UnicaenTimetable/master/privacy_policy.md'
   ]
 }
