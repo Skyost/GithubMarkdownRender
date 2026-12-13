@@ -8,6 +8,7 @@ export default {
     '/Skyost/Bacomathiques/master/politique-de-confidentialite.md',
     '/Skyost/Bacomathiques/app/politique-de-confidentialite.md',
     '/Skyost/ThinkDumb/main/PRIVACY.md',
+    '/Skyost/ThinkDumb/main/TERMS.md',
     '/Skyost/UnicaenTimetable/master/privacy_policy.md'
   ]
 }
