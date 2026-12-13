@@ -10,8 +10,18 @@ export const useMarked = async () => {
   if (marked.defaults.extensions === null) {
     marked.use(gfmHeadingId())
     const octokit = new Octokit()
-    const response = await octokit.rest.emojis.get()
-    marked.use(markedEmoji({ emojis: response.data as Record<string, string> }))
+    // GitHub may rate-limit the shared runner. Keep shortcode text in that case.
+    try {
+      const response = await octokit.rest.emojis.get()
+      marked.use(markedEmoji({ emojis: response.data as Record<string, string> }))
+    }
+    catch (error) {
+      const status = (error as { status?: number })?.status
+      if (status !== 403 && status !== 429) {
+        throw error
+      }
+      console.warn('GitHub emoji lookup unavailable. Rendering without emoji replacements.')
+    }
     marked.use(markedHighlight({
       langPrefix: 'hljs language-',
       highlight(code, lang) {
